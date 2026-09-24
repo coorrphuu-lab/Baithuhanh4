@@ -1,0 +1,140 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Mulish', sans-serif;
+    background-color: #fff;
+    color: #1F1534;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.section-title {
+    font-size: 36px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.title-underline {
+    width: 56px;
+    height: 2px;
+    background-color: #000;
+    margin: 0 auto 30px auto;
+}
+
+.section-description {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 30px;
+    text-align: center;
+    color: #7D7987;
+    margin-bottom: 50px;
+}
+
+.btn-primary-outline {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 1.4px solid #458FF6;
+    background: none;
+    color: #458FF6;
+    border-radius: 55px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-outline:hover {
+    background-color: #458FF6;
+    color: #fff;
+}
+
+.services-section {
+    padding: 80px 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.service-card {
+    background-color: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 10px 40px 50px rgba(229, 233, 246, 0.4);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    width: 70px;
+    height: auto;
+    margin-bottom: 25px;
+}
+
+.service-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.service-text {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 28px;
+    color: #7D7987;
+}
+
+.providers-section {
+    padding: 80px 0;
+    align-items: center;
+}
+
+.flex-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.providers-image {
+    width: 55%;
+}
+
+.providers-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+.providers-content {
+    width: 40%;
+}
+
+.providers-content .section-title {
+    text-align: left;
+}
+
+.providers-content .title-underline {
+    margin-left: 0;
+}
+
+.providers-content .section-description {
+    text-align: left;
+    margin-bottom: 30px;
+}
