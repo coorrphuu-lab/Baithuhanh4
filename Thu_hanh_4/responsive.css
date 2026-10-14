@@ -1,0 +1,148 @@
+body {
+    background-color: grey;
+}
+
+img {
+    width: 600px;
+    height: 800px;
+}
+
+.color {
+    background-color: green;
+}
+
+.hinh1 {
+    display: block;
+}
+
+.hinh2 {
+    display: none;
+}
+
+.hinh3 {
+    display: none;
+}
+
+.hinh4 {
+    display: none;
+}
+
+.hinh5 {
+    display: none;
+}
+
+@media screen and (max-width: 960px) {
+    body {
+        background-color: red;
+    }
+    img {
+        width: 900px;
+        height: 900px;
+    }
+    .color {
+        text-align: center;
+        background-color: yellow;
+    }
+    .hinh1 {
+        display: none;
+    }
+    .hinh2 {
+        display: block;
+    }
+    .hinh3 {
+        display: none;
+    }
+    .hinh4 {
+        display: none;
+    }
+    .hinh5 {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        background-color: orange;
+    }
+    img {
+        width: 700px;
+        height: 700px;
+    }
+    .color {
+        text-align: center;
+        background-color: orchid;
+    }
+    .hinh1 {
+        display: none;
+    }
+    .hinh2 {
+        display: none;
+    }
+    .hinh3 {
+        display: block;
+    }
+    .hinh4 {
+        display: none;
+    }
+    .hinh5 {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    body {
+        background-color: yellow;
+    }
+    img {
+        width: 500px;
+        height: 500px;
+    }
+    .color {
+        text-align: center;
+        background-color: orange;
+    }
+    .hinh1 {
+        display: none;
+    }
+    .hinh2 {
+        display: none;
+    }
+    .hinh3 {
+        display: none;
+    }
+    .hinh4 {
+        display: block;
+    }
+    .hinh5 {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    body {
+        background-color: green;
+    }
+    img {
+        width: 300px;
+        height: 300px;
+    }
+    .color {
+        text-align: center;
+        background-color: red;
+    }
+    .hinh1 {
+        display: none;
+    }
+    .hinh2 {
+        display: none;
+    }
+    .hinh3 {
+        display: none;
+    }
+    .hinh4 {
+        display: none;
+    }
+    .hinh5 {
+        display: block;
+    }
+}
