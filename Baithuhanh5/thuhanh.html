@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bố cục Layout Full Màn Hình</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        /* Khung chứa tràn toàn bộ màn hình */
+        
+        .container {
+            display: flex;
+            width: 100vw;
+            min-height: 100vh;
+        }
+        /* Cột bên trái (Sidebar) */
+        
+        .sidebar {
+            width: 25%;
+            max-width: 280px;
+            /* Đảm bảo Sidebar không quá to trên màn hình lớn */
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        /* Hình tròn ở Sidebar */
+        
+        .circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Dòng văn bản có đường kẻ đỏ */
+        
+        .sidebar h4 {
+            text-align: center;
+            font-size: 15px;
+            color: red;
+            padding: 12px 0;
+            border-top: 1px solid red;
+        }
+        
+        .sidebar h4:last-of-type {
+            border-bottom: 1px solid red;
+        }
+        /* Vùng nội dung chính bên phải */
+        
+        .main-content {
+            flex: 1;
+            /* Tự động chiếm toàn bộ phần diện tích còn lại */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+        /* Tiêu đề h3 */
+        
+        .main-content h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #111;
+        }
+        /* Đoạn văn p dưới thẻ h3 */
+        
+        .main-content>p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-bottom: 25px;
+        }
+        /* Dòng chữ Coor Phú có 2 vạch kẻ ngang hai bên */
+        
+        .line-text {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto 30px auto;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .line-text::before,
+        .line-text::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #000;
+        }
+        
+        .line-text::before {
+            margin-right: 15px;
+        }
+        
+        .line-text::after {
+            margin-left: 15px;
+        }
+        /* Lưới 6 ô vuông tràn rộng */
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 800px;
+            justify-items: center;
+        }
+        /* Khung từng khối ảnh */
+        
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        /* Khung ép ảnh thành hình vuông chuẩn */
+        
+        .img-box {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .grid-item p {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #000;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Sidebar bên trái -->
+        <div class="sidebar">
+            <div class="circle">
+                <img src="https://picsum.photos/200?random=1" alt="Ảnh đại diện">
+            </div>
+            <h4>anh em chung ta</h4>
+            <h4>anh em chung ta</h4>
+            <h4>anh em chung ta</h4>
+        </div>
+
+        <!-- Nội dung bên phải -->
+        <div class="main-content">
+            <h3>The Relatable Adulting Struggle</h3>
+            <p>My daily routine is pretty simple. I wake up, tell myself I’m going to be productive today, and then spend the next three hours debating whether I actually need money to survive or if I can just live under a bridge and talk to pigeons.</p>
+
+            <div class="line-text">Coor Phú</div>
+
+            <div class="grid-container">
+                <!-- Ô 1 -->
+                <div class="grid-item">
+                    <div class="img-box"><img src="https://picsum.photos/200?random=1" alt="Ảnh 1"></div>
+                    <p>Ảnh 1</p>
+                </div>
+                <!-- Ô 2 -->
+                <div class="grid-item">
+                    <div class="img-box"><img src="https://picsum.photos/200?random=2" alt="Ảnh 2"></div>
+                    <p>Ảnh 2</p>
+                </div>
+                <!-- Ô 3 -->
+                <div class="grid-item">
+                    <div class="img-box"><img src="https://picsum.photos/200?random=3" alt="Ảnh 3"></div>
+                    <p>Ảnh 3</p>
+                </div>
+                <!-- Ô 4 -->
+                <div class="grid-item">
+                    <div class="img-box"><img src="https://picsum.photos/200?random=4" alt="Ảnh 4"></div>
+                    <p>Ảnh 4</p>
+                </div>
+                <!-- Ô 5 -->
+                <div class="grid-item">
+                    <div class="img-box"><img src="https://picsum.photos/200?random=5" alt="Ảnh 5"></div>
+                    <p>Ảnh 5</p>
+                </div>
+                <!-- Ô 6 -->
+                <div class="grid-item">
+                    <div class="img-box"><img src="https://picsum.photos/200?random=6" alt="Ảnh 6"></div>
+                    <p>Ảnh 6</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

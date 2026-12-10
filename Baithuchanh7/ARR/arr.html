@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+    <!-- Thư viện Bootstrap 4 CSS và các thư viện jQuery/Popper/JS hỗ trợ giao diện -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</head>
+
+<body onload="listProducts()">
+
+    <!-- Phần hiển thị thời trang nam -->
+    <div class="container-fluid" style="margin-top: 20px; margin-bottom: 20px;">
+        <div class="row" id="men">
+            <div class="col-12">
+                <h1>THỜI TRANG NAM</h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phần hiển thị thời trang nữ -->
+    <div class="container-fluid" style="margin-top: 20px; margin-bottom: 20px;">
+        <div class="row" id="woment">
+            <div class="col-12">
+                <h1>THỜI TRANG NỮ</h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nhúng file JavaScript chứa mảng đối tượng sản phẩm và hàm xử lý -->
+    <script src="arr.js" type="text/javascript"></script>
+</body>
+
+</html>

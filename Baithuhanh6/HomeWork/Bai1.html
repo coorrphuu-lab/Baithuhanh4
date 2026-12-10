@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập tính toán cơ bản</title>
+    <style>
+        .calculator {
+            width: 250px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .form-group {
+            margin-bottom: 10px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+        
+        .calc-row {
+            margin-bottom: 8px;
+        }
+        
+        .calc-row button {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+        
+        .result-input {
+            background-color: #e9e9e9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+        <!-- Nhập Number A -->
+        <div class="form-group">
+            <label>Number A (*)</label>
+            <input type="number" id="numA" value="6">
+        </div>
+
+        <!-- Nhập Number B -->
+        <div class="form-group">
+            <label>Number B (*)</label>
+            <input type="number" id="numB" value="7">
+        </div>
+
+        <!-- Các nút phép tính -->
+        <div class="calc-row">Summation : <button onclick="calculate('+')">+</button></div>
+        <div class="calc-row">Subtraction : <button onclick="calculate('-')">-</button></div>
+        <div class="calc-row">Multiplication : <button onclick="calculate('*')">*</button></div>
+        <div class="calc-row">Division : <button onclick="calculate('/')">/</button></div>
+
+        <!-- Ô hiển thị kết quả -->
+        <div class="form-group" style="margin-top: 15px;">
+            <label>Result A & B:</label>
+            <input type="text" id="result" class="result-input" readonly>
+        </div>
+    </div>
+
+    <script>
+        function calculate(operator) {
+            // 1. Lấy giá trị từ các ô nhập
+            let valA = document.getElementById('numA').value;
+            let valB = document.getElementById('numB').value;
+
+            // Kiểm tra xem người dùng đã nhập đủ số chưa
+            if (valA === "" || valB === "") {
+                alert("Vui lòng nhập đầy đủ Number A và Number B!");
+                return;
+            }
+
+            // 2. Chuyển đổi từ chuỗi sang số thực
+            let a = parseFloat(valA);
+            let b = parseFloat(valB);
+            let res = 0;
+
+            // 3. Thực hiện phép tính theo nút bấm
+            switch (operator) {
+                case '+':
+                    res = a + b;
+                    break;
+                case '-':
+                    res = a - b;
+                    break;
+                case '*':
+                    res = a * b;
+                    break;
+                case '/':
+                    if (b === 0) {
+                        document.getElementById('result').value = "Không thể chia cho 0";
+                        return;
+                    }
+                    res = a / b;
+                    break;
+            }
+
+            // 4. Gán kết quả vào ô Result
+            document.getElementById('result').value = res;
+        }
+    </script>
+
+</body>
+
+</html>

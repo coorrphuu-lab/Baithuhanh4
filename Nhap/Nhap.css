@@ -1,0 +1,88 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.parent {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    width: 100vw;
+    min-height: 100vh;
+    gap: 10px;
+    padding: 10px;
+    background: #fdfdfd;
+}
+
+.parent>div {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.image-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.sale {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: #ff0000;
+    color: white;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    z-index: 1;
+}
+
+.icons {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.heart,
+.email {
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    background-color: white;
+    color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.heart:hover,
+.email:hover {
+    background-color: #ff0000;
+    color: white;
+}

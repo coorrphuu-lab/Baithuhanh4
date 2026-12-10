@@ -1,0 +1,198 @@
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Sản Phẩm - Mẫu Thực Hành</title>
+    <!-- <style>
+        body {
+            background-color: #5d9ba6;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            color: #000;
+        }
+        
+        .form-group {
+            margin-bottom: 10px;
+            width: 300px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 6px;
+            box-sizing: border-box;
+        }
+        
+        .btn-group {
+            margin: 15px 0;
+        }
+        
+        .btn-group button {
+            padding: 6px 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: red;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: #72cbd8;
+        }
+        
+        table,
+        th,
+        td {
+            border: 1px solid white;
+            text-align: center;
+        }
+        
+        th,
+        td {
+            padding: 8px;
+        }
+        
+        th {
+            background-color: #00aaaa;
+            color: white;
+        }
+    </style> -->
+</head>
+
+<body>
+
+    <!-- 1. FORM NHẬP DỮ LIỆU -->
+    <div class="form-group">
+        <label>Fullname_Customer</label>
+        <input type="text" id="fullname" value="Quanuuuu">
+    </div>
+    <div class="form-group">
+        <label>Id_Pro</label>
+        <input type="text" id="idPro" value="44777">
+    </div>
+    <div class="form-group">
+        <label>Name_Pro</label>
+        <input type="text" id="namePro" value="ttgg">
+    </div>
+    <div class="form-group">
+        <label>Quantity_Pro</label>
+        <input type="number" id="quantity" value="66">
+    </div>
+    <div class="form-group">
+        <label>Price_Pro</label>
+        <input type="number" id="price" value="666">
+    </div>
+
+    <!-- 2. CÁC NÚT BẤM BẮT SỰ KIỆN -->
+    <div class="btn-group">
+        <button onclick="saveData()">Save</button>
+        <button onclick="showData()">Show</button>
+        <button onclick="resetForm()">Reset</button>
+    </div>
+
+    <!-- 3. BẢNG HIỂN THỊ DỮ LIỆU -->
+    <table>
+        <thead>
+            <tr>
+                <th>Auto_Increment</th>
+                <th>Fullname_Customer</th>
+                <th>Id_Pro</th>
+                <th>Name_Pro</th>
+                <th>Quantity_Pro</th>
+                <th>Price_Pro</th>
+                <th>Discount</th>
+                <th>Amount</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <!-- Dữ liệu JS sẽ nạp vào đây -->
+        </tbody>
+    </table>
+
+    <!-- 4. XỬ LÝ LOGIC JAVASCRIPT -->
+    <script>
+        // Mảng dùng để lưu danh sách đơn hàng
+        let listData = [];
+        let autoId = 1; // Biến đếm số thứ tự tự động tăng
+
+        function saveData() {
+            // Lấy giá trị từ các ô nhập
+            let fullname = document.getElementById('fullname').value;
+            let idPro = document.getElementById('idPro').value;
+            let namePro = document.getElementById('namePro').value;
+            let quantity = parseFloat(document.getElementById('quantity').value) || 0;
+            let price = parseFloat(document.getElementById('price').value) || 0;
+
+            if (!fullname || !idPro) {
+                alert("Vui lòng điền thông tin!");
+                return;
+            }
+
+            // Tính toán logic
+            let amount = quantity * price; // Thành tiền
+            let discount = amount * 0.15; // Giảm giá 15%
+            let total = amount - discount; // Tổng tiền thực nhận
+
+            // Đóng gói thông tin vào 1 đối tượng (Object)
+            let item = {
+                stt: autoId++,
+                fullname: fullname,
+                idPro: idPro,
+                namePro: namePro,
+                quantity: quantity,
+                price: price,
+                discount: discount.toFixed(1),
+                amount: amount.toFixed(1),
+                total: total.toFixed(1)
+            };
+
+            // Thêm vào mảng danh sách
+            listData.push(item);
+
+            // Cập nhật lại giao diện bảng
+            showData();
+        }
+
+        function showData() {
+            let tbody = document.getElementById('tableBody');
+            tbody.innerHTML = ''; // Xóa bảng cũ để vẽ lại
+
+            // Duyệt từng phần tử trong mảng để tạo các hàng (tr)
+            listData.forEach(function(item) {
+                let row = `<tr>
+                    <td>${item.stt}</td>
+                    <td>${item.fullname}</td>
+                    <td>${item.idPro}</td>
+                    <td>${item.namePro}</td>
+                    <td>${item.quantity}</td>
+                    <td>${item.price}</td>
+                    <td>${item.discount}</td>
+                    <td>${item.amount}</td>
+                    <td>${item.total}</td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function resetForm() {
+            document.getElementById('fullname').value = '';
+            document.getElementById('idPro').value = '';
+            document.getElementById('namePro').value = '';
+            document.getElementById('quantity').value = '';
+            document.getElementById('price').value = '';
+        }
+    </script>
+</body>
+
+</html>

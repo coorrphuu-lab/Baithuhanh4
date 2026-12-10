@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards Từ Vựng Ecommerce Features</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-4 py-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-600 rounded-lg shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-cart-shopping text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                        Ecommerce Features Flashcards
+                    </h1>
+                    <p class="text-xs text-slate-400">21 tính năng thiết yếu cho trang thương mại điện tử</p>
+                </div>
+            </div>
+
+            <!-- Controls & Progress -->
+            <div class="flex items-center gap-3">
+                <button id="shuffleBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700 flex items-center gap-2">
+          <i class="fa-solid fa-shuffle text-indigo-400"></i> Xáo trộn
+        </button>
+                <button id="resetBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700 flex items-center gap-2">
+          <i class="fa-solid fa-rotate-right text-cyan-400"></i> Đặt lại
+        </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 flex flex-col items-center justify-center gap-6">
+
+        <!-- Progress Bar & Stats -->
+        <div class="w-full max-w-lg space-y-2">
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-400">Đã thuộc: <span id="masteredCount" class="text-emerald-400 font-semibold">0</span>/<span id="totalCount">164</span></span>
+                <span id="cardProgressText" class="text-indigo-400 font-semibold">Thẻ 1 / 164</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden border border-slate-700">
+                <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+
+        <!-- Flashcard Flip Area -->
+        <div class="w-full max-w-lg aspect-[3/2] min-h-[280px] sm:min-h-[320px] perspective-1000 cursor-pointer group" id="cardContainer">
+            <div id="cardInner" class="w-full h-full relative transform-style-3d rounded-2xl shadow-2xl border border-slate-700/60 bg-slate-800">
+
+                <!-- Front Side (English) -->
+                <div class="absolute inset-0 w-full h-full backface-hidden rounded-2xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-800 via-slate-800 to-indigo-950/40 border border-slate-700">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-wider font-semibold text-indigo-400 bg-indigo-950/80 px-3 py-1 rounded-full border border-indigo-800/50">
+              Thuật ngữ Tiếng Anh
+            </span>
+                        <button id="speakBtn" class="w-10 h-10 rounded-full bg-slate-700/50 hover:bg-indigo-600/80 text-slate-300 hover:text-white transition flex items-center justify-center" title="Phát âm">
+              <i class="fa-solid fa-volume-high text-base"></i>
+            </button>
+                    </div>
+
+                    <div class="my-auto text-center px-2">
+                        <h2 id="cardFront" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+                            User-Friendly Navigation
+                        </h2>
+                        <p class="text-slate-400 text-xs sm:text-sm italic">Bấm vào thẻ hoặc phím Cách để lật mặt sau</p>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs text-slate-500">
+                        <span><i class="fa-regular fa-lightbulb text-amber-400/80 mr-1"></i> Gợi ý có sẵn</span>
+                        <span class="flex items-center gap-1"><i class="fa-solid fa-rotate mr-1"></i> Lật thẻ</span>
+                    </div>
+                </div>
+
+                <!-- Back Side (Vietnamese) -->
+                <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-2xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-800 via-indigo-950/30 to-slate-900 border border-indigo-500/30">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-800/50">
+              Nghĩa Tiếng Việt
+            </span>
+                        <span id="statusBadge" class="text-xs text-slate-400">Đang học</span>
+                    </div>
+
+                    <div class="my-auto text-center px-2">
+                        <h3 id="cardBack" class="text-xl sm:text-2xl font-bold text-emerald-300 mb-3">
+                            Thanh điều hướng thân thiện với người dùng
+                        </h3>
+                        <p id="cardHint" class="text-slate-300 text-xs sm:text-sm bg-slate-900/60 p-3 rounded-xl border border-slate-700/50 max-w-sm mx-auto leading-relaxed">
+                            Gợi ý giải thích sẽ hiển thị ở đây.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-center gap-3 pt-2">
+                        <button id="markReviewBtn" class="px-4 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-xs font-medium rounded-lg border border-amber-500/30 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-clock-rotate-left"></i> Cần ôn lại
+            </button>
+                        <button id="markMasteredBtn" class="px-4 py-1.5 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold rounded-lg border border-emerald-500/40 transition flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i> Đã thuộc
+            </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center gap-4 w-full max-w-lg justify-between">
+            <button id="prevBtn" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl transition border border-slate-700 flex items-center justify-center gap-2 shadow-lg disabled:opacity-40 disabled:cursor-not-allowed">
+        <i class="fa-solid fa-arrow-left"></i> Thẻ trước
+      </button>
+            <button id="nextBtn" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-medium rounded-xl transition shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+        Thẻ tiếp theo <i class="fa-solid fa-arrow-right"></i>
+      </button>
+        </div>
+
+        <!-- Keyboard Shortcuts Info -->
+        <div class="text-xs text-slate-500 flex items-center gap-4 mt-2">
+            <span><kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-400 border border-slate-700">←</kbd> <kbd class="px-1.5 py-0.5 bg-slate-800 rounded text-slate-400 border border-slate-700">→</kbd> Di chuyển</span>
+            <span><kbd class="px-2 py-0.5 bg-slate-800 rounded text-slate-400 border border-slate-700">Space</kbd> Lật thẻ</span>
+        </div>
+
+    </main>
+
+    <script>
+        const vocabularyData = [
+            // 1. User-Friendly Navigation
+            {
+                id: 1,
+                front: "User-Friendly Navigation",
+                back: "Thanh điều hướng thân thiện với người dùng",
+                hint: "Tính năng #1: Giúp khách hàng dễ dàng di chuyển và tìm kiếm sản phẩm trên website."
+            }, {
+                id: 2,
+                front: "User-friendly navigation system",
+                back: "Hệ thống điều hướng thân thiện với người dùng",
+                hint: "Nhóm 1 (Navigation): Cấu trúc menu rõ ràng, dễ hiểu cho mọi đối tượng người dùng."
+            }, {
+                id: 3,
+                front: "Logically categorized",
+                back: "Được phân loại một cách có logic",
+                hint: "Nhóm 1 (Navigation): Sắp xếp sản phẩm theo nhóm hợp lý để dễ tra cứu."
+            }, {
+                id: 4,
+                front: "Popular categories",
+                back: "Các danh mục phổ biến",
+                hint: "Nhóm 1 (Navigation): Những nhóm sản phẩm được nhiều khách hàng quan tâm nhất."
+            }, {
+                id: 5,
+                front: "Seek out",
+                back: "Tìm kiếm",
+                hint: "Nhóm 1 (Navigation): Hành động chủ động tìm kiếm một món hàng hoặc thông tin cụ thể."
+            }, {
+                id: 6,
+                front: "By brand",
+                back: "Theo thương hiệu",
+                hint: "Nhóm 1 (Navigation): Lọc hoặc phân loại sản phẩm dựa trên nhãn hiệu sản xuất."
+            }, {
+                id: 7,
+                front: "By category",
+                back: "Theo danh mục",
+                hint: "Nhóm 1 (Navigation): Lọc hoặc phân loại sản phẩm theo từng nhóm hàng hóa."
+            }, {
+                id: 8,
+                front: "Navigation bar",
+                back: "Thanh điều hướng",
+                hint: "Nhóm 1 (Navigation): Thanh menu chính thường nằm ở đầu trang web."
+            }, {
+                id: 9,
+                front: "Quick links",
+                back: "Các liên kết nhanh",
+                hint: "Nhóm 1 (Navigation): Đường dẫn tắt dẫn tới các trang quan trọng hoặc khuyến mãi."
+            }, {
+                id: 10,
+                front: "Inexpensive products",
+                back: "Các sản phẩm giá rẻ",
+                hint: "Nhóm 1 (Navigation): Nhóm mặt hàng có mức giá phải chăng, dễ tiếp cận."
+            }, {
+                id: 11,
+                front: "Sale products",
+                back: "Các sản phẩm đang giảm giá",
+                hint: "Nhóm 1 (Navigation): Các mặt hàng đang được áp dụng chương trình ưu đãi giá."
+            },
+
+            // 2. Site Search
+            {
+                id: 12,
+                front: "Site Search",
+                back: "Tìm kiếm trên trang",
+                hint: "Tính năng #2: Công cụ cho phép người dùng gõ từ khóa để tìm trực tiếp sản phẩm."
+            }, {
+                id: 13,
+                front: "Bypass the navigation",
+                back: "Bỏ qua thanh điều hướng",
+                hint: "Nhóm 2 (Site Search): Tìm thẳng sản phẩm qua ô tìm kiếm mà không cần duyệt từng menu."
+            }, {
+                id: 14,
+                front: "Suggestions",
+                back: "Các đề xuất, gợi ý",
+                hint: "Nhóm 2 (Site Search): Từ khóa hoặc sản phẩm tự động hiện ra khi người dùng đang gõ."
+            }, {
+                id: 15,
+                front: "Match (v)",
+                back: "Khớp với, phù hợp với",
+                hint: "Nhóm 2 (Site Search): Kết quả trả về trùng khớp với từ khóa tìm kiếm."
+            }, {
+                id: 16,
+                front: "Tracked (v)",
+                back: "Được theo dõi",
+                hint: "Nhóm 2 (Site Search): Dữ liệu tìm kiếm được ghi nhận lại để phân tích nhu cầu khách."
+            }, {
+                id: 17,
+                front: "Google Analytics",
+                back: "Công cụ phân tích của Google",
+                hint: "Nhóm 2 (Site Search): Công cụ đo lường lưu lượng truy cập và hành vi tìm kiếm trên web."
+            },
+
+            // 3. Footer Navigation
+            {
+                id: 18,
+                front: "Footer Navigation",
+                back: "Điều hướng chân trang",
+                hint: "Tính năng #3: Khu vực chứa các liên kết thông tin ở phần dưới cùng của trang web."
+            }, {
+                id: 19,
+                front: "Utilize (v)",
+                back: "Tận dụng, sử dụng",
+                hint: "Nhóm 3 (Footer): Khai thác hiệu quả không gian chân trang để đặt liên kết."
+            }, {
+                id: 20,
+                front: "Footer",
+                back: "Chân trang",
+                hint: "Nhóm 3 (Footer): Phần cuối cùng của mỗi trang web."
+            }, {
+                id: 21,
+                front: "Direct customers (v)",
+                back: "Điều hướng khách hàng",
+                hint: "Nhóm 3 (Footer): Dẫn dắt người dùng đến đúng trang thông tin họ cần."
+            }, {
+                id: 22,
+                front: "Social media profiles",
+                back: "Hồ sơ mạng xã hội",
+                hint: "Nhóm 3 (Footer): Các trang Facebook, Instagram, TikTok chính thức của cửa hàng."
+            }, {
+                id: 23,
+                front: "Support",
+                back: "Bộ phận hỗ trợ",
+                hint: "Nhóm 3 (Footer): Khu vực trợ giúp khách hàng giải quyết vấn đề."
+            }, {
+                id: 24,
+                front: "Company information",
+                back: "Thông tin công ty",
+                hint: "Nhóm 3 (Footer): Giới thiệu về doanh nghiệp, địa chỉ, giấy phép kinh doanh."
+            }, {
+                id: 25,
+                front: "Search crawlers",
+                back: "Trình thu thập dữ liệu tìm kiếm",
+                hint: "Nhóm 3 (Footer): Bot của công cụ tìm kiếm (như Google) quét liên kết để lập chỉ mục SEO."
+            }, {
+                id: 26,
+                front: "Discover (v)",
+                back: "Khám phá",
+                hint: "Nhóm 3 (Footer): Tìm thấy thêm các trang hoặc nội dung mới trên website."
+            },
+
+            // 4. Product Videos
+            {
+                id: 27,
+                front: "Product Videos",
+                back: "Video sản phẩm",
+                hint: "Tính năng #4: Video quay thực tế giúp khách hàng hình dung rõ hơn về sản phẩm."
+            }, {
+                id: 28,
+                front: "Product pages",
+                back: "Trang sản phẩm",
+                hint: "Nhóm 4 (Product Videos): Trang hiển thị thông tin chi tiết của một mặt hàng cụ thể."
+            }, {
+                id: 29,
+                front: "Increase conversions",
+                back: "Tăng tỷ lệ chuyển đổi",
+                hint: "Nhóm 4 (Product Videos): Tăng tỷ lệ khách truy cập thực hiện hành động mua hàng."
+            }, {
+                id: 30,
+                front: "Online video",
+                back: "Video trực tuyến",
+                hint: "Nhóm 4 (Product Videos): Nội dung video phát trực tiếp trên nền tảng web."
+            }, {
+                id: 31,
+                front: "Make a decision",
+                back: "Đưa ra quyết định",
+                hint: "Nhóm 4 (Product Videos): Giúp người mua chốt đơn nhanh chóng và tự tin hơn."
+            }, {
+                id: 32,
+                front: "Purchase (v, n)",
+                back: "Mua hàng / Sự mua hàng",
+                hint: "Nhóm 4 (Product Videos): Hành động thanh toán để sở hữu sản phẩm."
+            }, {
+                id: 33,
+                front: "Ecommerce platforms",
+                back: "Nền tảng thương mại điện tử",
+                hint: "Nhóm 4 (Product Videos): Các hệ thống xây dựng web bán hàng như Shopify, WooCommerce..."
+            }, {
+                id: 34,
+                front: "Retailers",
+                back: "Nhà bán lẻ",
+                hint: "Nhóm 4 (Product Videos): Đơn vị bán sản phẩm trực tiếp cho người tiêu dùng cuối."
+            }, {
+                id: 35,
+                front: "Highlight features",
+                back: "Làm nổi bật các tính năng",
+                hint: "Nhóm 4 (Product Videos): Nhấn mạnh những ưu điểm và công dụng chính của sản phẩm."
+            }, {
+                id: 36,
+                front: "Sales page",
+                back: "Trang bán hàng",
+                hint: "Nhóm 4 (Product Videos): Trang đích được thiết kế chuyên biệt để thuyết phục khách mua."
+            }, {
+                id: 37,
+                front: "High-quality product images",
+                back: "Hình ảnh sản phẩm chất lượng cao",
+                hint: "Nhóm 4 (Product Videos): Ảnh chụp sắc nét, rõ chi tiết đi kèm với video."
+            }, {
+                id: 38,
+                front: "In-store",
+                back: "Tại cửa hàng",
+                hint: "Nhóm 4 (Product Videos): Trải nghiệm xem hàng trực tiếp như ở cửa hàng vật lý."
+            },
+
+            // 5. Product Reviews
+            {
+                id: 39,
+                front: "Product Reviews",
+                back: "Đánh giá sản phẩm",
+                hint: "Tính năng #5: Nhận xét và chấm điểm từ những người đã mua hàng trước đó."
+            }, {
+                id: 40,
+                front: "User-generated content",
+                back: "Nội dung do người dùng tạo ra",
+                hint: "Nhóm 5 (Reviews): Bình luận, hình ảnh, video do chính khách hàng đăng tải."
+            }, {
+                id: 41,
+                front: "Product reviews and ratings",
+                back: "Các đánh giá và xếp hạng sản phẩm",
+                hint: "Nhóm 5 (Reviews): Lời nhận xét kèm điểm số (thường từ 1 đến 5 sao)."
+            }, {
+                id: 42,
+                front: "Crucial (adj)",
+                back: "Rất quan trọng, thiết yếu",
+                hint: "Nhóm 5 (Reviews): Đóng vai trò quyết định đến niềm tin của người mua mới."
+            }, {
+                id: 43,
+                front: "Social proof",
+                back: "Bằng chứng xã hội",
+                hint: "Nhóm 5 (Reviews): Hiệu ứng tâm lý tin tưởng khi thấy nhiều người khác đã mua và khen ngợi."
+            }, {
+                id: 44,
+                front: "Shoppers",
+                back: "Người mua sắm",
+                hint: "Nhóm 5 (Reviews): Những khách hàng đang xem và cân nhắc mua hàng."
+            }, {
+                id: 45,
+                front: "Fit their needs",
+                back: "Phù hợp với nhu cầu của họ",
+                hint: "Nhóm 5 (Reviews): Đáp ứng đúng mong muốn và mục đích sử dụng của khách."
+            }, {
+                id: 46,
+                front: "Product descriptions",
+                back: "Mô tả sản phẩm",
+                hint: "Nhóm 5 (Reviews): Phần văn bản giới thiệu thông số và đặc điểm sản phẩm."
+            }, {
+                id: 47,
+                front: "Sponsored items",
+                back: "Các mặt hàng được tài trợ",
+                hint: "Nhóm 5 (Reviews): Sản phẩm chạy quảng cáo để hiển thị ở vị trí ưu tiên."
+            }, {
+                id: 48,
+                front: "Rate reviews as useful",
+                back: "Đánh giá nhận xét là hữu ích",
+                hint: "Nhóm 5 (Reviews): Nút 'Hữu ích' giúp đẩy các bình luận chất lượng lên trên."
+            },
+
+            // 6. Generous Return Policy
+            {
+                id: 49,
+                front: "Generous Return Policy",
+                back: "Chính sách đổi trả rộng rãi",
+                hint: "Tính năng #6: Quy định cho phép khách trả/đổi hàng dễ dàng nếu không hài lòng."
+            }, {
+                id: 50,
+                front: "Increase consumer confidence",
+                back: "Tăng niềm tin của người tiêu dùng",
+                hint: "Nhóm 6 (Return Policy): Giảm nỗi lo rủi ro khi mua hàng online."
+            }, {
+                id: 51,
+                front: "Generous return policy",
+                back: "Chính sách đổi trả/hoàn trả rộng rãi",
+                hint: "Nhóm 6 (Return Policy): Chính sách hoàn tiền hoặc đổi hàng linh hoạt, thời hạn dài."
+            }, {
+                id: 52,
+                front: "Add to cart button",
+                back: "Nút 'Thêm vào giỏ hàng'",
+                hint: "Nhóm 6 (Return Policy): Nút kêu gọi hành động chính trên trang sản phẩm."
+            }, {
+                id: 53,
+                front: "Positive effect",
+                back: "Tác động tích cực",
+                hint: "Nhóm 6 (Return Policy): Ảnh hưởng tốt giúp thúc đẩy khách bấm mua hàng."
+            }, {
+                id: 54,
+                front: "Number of purchases",
+                back: "Số lượng mua hàng",
+                hint: "Nhóm 6 (Return Policy): Tổng số đơn hàng được tạo ra trên hệ thống."
+            },
+
+            // 7. FAQ For Products
+            {
+                id: 55,
+                front: "FAQ For Products",
+                back: "Câu hỏi thường gặp về sản phẩm",
+                hint: "Tính năng #7: Mục hỏi đáp riêng cho từng sản phẩm để giải đáp thắc mắc."
+            }, {
+                id: 56,
+                front: "Incorporate (v)",
+                back: "Kết hợp, đưa vào",
+                hint: "Nhóm 7 (Product FAQ): Tích hợp phần hỏi đáp ngay bên dưới trang chi tiết sản phẩm."
+            }, {
+                id: 57,
+                front: "Frequently asked questions (FAQ)",
+                back: "Các câu hỏi thường gặp",
+                hint: "Nhóm 7 (Product FAQ): Danh sách các thắc mắc phổ biến kèm câu trả lời sẵn."
+            }, {
+                id: 58,
+                front: "Pre-sales questions",
+                back: "Các câu hỏi trước khi mua hàng",
+                hint: "Nhóm 7 (Product FAQ): Thắc mắc của khách về kích thước, chất liệu... trước lúc chốt đơn."
+            }, {
+                id: 59,
+                front: "Customer service",
+                back: "Dịch vụ khách hàng",
+                hint: "Nhóm 7 (Product FAQ): Bộ phận chăm sóc và giải đáp cho khách hàng."
+            }, {
+                id: 60,
+                front: "Vote up (v)",
+                back: "Bình chọn (đẩy lên đầu)",
+                hint: "Nhóm 7 (Product FAQ): Đánh giá cao câu hỏi/câu trả lời hay để hiển thị nổi bật."
+            },
+
+            // 8. FAQ For The Store
+            {
+                id: 61,
+                front: "FAQ For The Store",
+                back: "Câu hỏi thường gặp về cửa hàng",
+                hint: "Tính năng #8: Trang tổng hợp các câu hỏi chung về quy định vận hành của shop."
+            }, {
+                id: 62,
+                front: "Main store",
+                back: "Cửa hàng chính",
+                hint: "Nhóm 8 (Store FAQ): Trang chủ hoặc hệ thống cửa hàng tổng."
+            }, {
+                id: 63,
+                front: "General questions",
+                back: "Các câu hỏi chung",
+                hint: "Nhóm 8 (Store FAQ): Những thắc mắc phổ biến áp dụng cho toàn bộ cửa hàng."
+            }, {
+                id: 64,
+                front: "Online privacy",
+                back: "Quyền riêng tư trực tuyến",
+                hint: "Nhóm 8 (Store FAQ): Cam kết bảo vệ thông tin cá nhân của khách khi duyệt web."
+            }, {
+                id: 65,
+                front: "Security",
+                back: "Bảo mật",
+                hint: "Nhóm 8 (Store FAQ): An toàn dữ liệu và giao dịch thanh toán trên website."
+            }, {
+                id: 66,
+                front: "Payments",
+                back: "Thanh toán",
+                hint: "Nhóm 8 (Store FAQ): Các phương thức chi trả được chấp nhận (thẻ, ví điện tử, COD...)."
+            }, {
+                id: 67,
+                front: "Shipping",
+                back: "Vận chuyển, giao hàng",
+                hint: "Nhóm 8 (Store FAQ): Quy định về phí ship, thời gian và đơn vị giao hàng."
+            }, {
+                id: 68,
+                front: "Returns",
+                back: "Việc trả hàng",
+                hint: "Nhóm 8 (Store FAQ): Quy trình gửi trả lại sản phẩm và nhận hoàn tiền."
+            }, {
+                id: 69,
+                front: "Shopping concerns",
+                back: "Những lo ngại/vấn đề khi mua sắm",
+                hint: "Nhóm 8 (Store FAQ): Các băn khoăn khiến khách hàng chần chừ chưa đặt mua."
+            }, {
+                id: 70,
+                front: "Help center",
+                back: "Trung tâm hỗ trợ",
+                hint: "Nhóm 8 (Store FAQ): Trang chuyên mục chứa tài liệu hướng dẫn và giải đáp sự cố."
+            }, {
+                id: 71,
+                front: "Customer support team",
+                back: "Nhóm hỗ trợ khách hàng",
+                hint: "Nhóm 8 (Store FAQ): Đội ngũ nhân viên trực tiếp xử lý yêu cầu của khách."
+            }, {
+                id: 72,
+                front: "Complex issues",
+                back: "Các vấn đề phức tạp",
+                hint: "Nhóm 8 (Store FAQ): Những sự cố đặc biệt cần nhân viên can thiệp trực tiếp."
+            },
+
+            // 9. Order Tracking
+            {
+                id: 73,
+                front: "Order Tracking",
+                back: "Theo dõi đơn hàng",
+                hint: "Tính năng #9: Cho phép khách kiểm tra lộ trình và trạng thái gói hàng."
+            }, {
+                id: 74,
+                front: "Places an order",
+                back: "Đặt hàng",
+                hint: "Nhóm 9 (Order Tracking): Hành động hoàn tất giỏ hàng và gửi yêu cầu mua."
+            }, {
+                id: 75,
+                front: "Arrive (v)",
+                back: "Đến nơi",
+                hint: "Nhóm 9 (Order Tracking): Thời điểm kiện hàng được giao tới địa chỉ người nhận."
+            }, {
+                id: 76,
+                front: "Current order status",
+                back: "Tình trạng đơn hàng hiện tại",
+                hint: "Nhóm 9 (Order Tracking): Trạng thái mới nhất (đang xử lý, đang giao, đã giao...)."
+            }, {
+                id: 77,
+                front: "Order tracking page",
+                back: "Trang theo dõi đơn hàng",
+                hint: "Nhóm 9 (Order Tracking): Trang web nơi khách nhập mã để xem tiến độ giao hàng."
+            }, {
+                id: 78,
+                front: "Log in (v)",
+                back: "Đăng nhập",
+                hint: "Nhóm 9 (Order Tracking): Truy cập vào tài khoản cá nhân trên website."
+            }, {
+                id: 79,
+                front: "Order number",
+                back: "Mã đơn hàng",
+                hint: "Nhóm 9 (Order Tracking): Chuỗi ký tự định danh duy nhất cho mỗi đơn đặt hàng."
+            }, {
+                id: 80,
+                front: "Order confirmation email",
+                back: "Email xác nhận đơn hàng",
+                hint: "Nhóm 9 (Order Tracking): Thư điện tử gửi tự động báo đã ghi nhận đơn thành công."
+            },
+
+            // 10. Email Opt-In
+            {
+                id: 81,
+                front: "Email Opt-In",
+                back: "Đăng ký nhận email",
+                hint: "Tính năng #10: Biểu mẫu thu thập email khách hàng để gửi bản tin khuyến mãi."
+            }, {
+                id: 82,
+                front: "Benchmarks",
+                back: "Các tiêu chuẩn/điểm chuẩn",
+                hint: "Nhóm 10 (Email Opt-In): Chỉ số tham chiếu để đánh giá hiệu quả chiến dịch email."
+            }, {
+                id: 83,
+                front: "Average open rate",
+                back: "Tỷ lệ mở trung bình",
+                hint: "Nhóm 10 (Email Opt-In): Phần trăm người nhận bấm mở email trên tổng số email gửi đi."
+            }, {
+                id: 84,
+                front: "Click rate",
+                back: "Tỷ lệ nhấp chuột",
+                hint: "Nhóm 10 (Email Opt-In): Phần trăm người bấm vào liên kết bên trong email."
+            }, {
+                id: 85,
+                front: "Revenue-generating potential",
+                back: "Tiềm năng tạo ra doanh thu",
+                hint: "Nhóm 10 (Email Opt-In): Khả năng mang lại đơn hàng và lợi nhuận từ tệp email."
+            }, {
+                id: 86,
+                front: "Attain the visitor as a subscriber",
+                back: "Thu hút người truy cập thành người đăng ký",
+                hint: "Nhóm 10 (Email Opt-In): Chuyển đổi khách ghé thăm thành người theo dõi bản tin."
+            }, {
+                id: 87,
+                front: "Email list",
+                back: "Danh sách email",
+                hint: "Nhóm 10 (Email Opt-In): Tập hợp địa chỉ email khách hàng đã đồng ý nhận tin."
+            }, {
+                id: 88,
+                front: "Future sales",
+                back: "Các đợt bán hàng trong tương lai",
+                hint: "Nhóm 10 (Email Opt-In): Những chương trình mở bán hoặc giảm giá sắp diễn ra."
+            }, {
+                id: 89,
+                front: "Email promotions",
+                back: "Các chương trình khuyến mãi qua email",
+                hint: "Nhóm 10 (Email Opt-In): Ưu đãi độc quyền được gửi trực tiếp qua hộp thư."
+            }, {
+                id: 90,
+                front: "Prompts (v)",
+                back: "Nhắc nhở, thúc giục",
+                hint: "Nhóm 10 (Email Opt-In): Gợi ý nhẹ nhàng để người dùng điền thông tin đăng ký."
+            }, {
+                id: 91,
+                front: "Pop-up",
+                back: "Cửa sổ bật lên",
+                hint: "Nhóm 10 (Email Opt-In): Hộp thoại tự động xuất hiện trên màn hình để mời nhận ưu đãi."
+            }, {
+                id: 92,
+                front: "Capture email addresses",
+                back: "Thu thập địa chỉ email",
+                hint: "Nhóm 10 (Email Opt-In): Lưu lại email của khách hàng tiềm năng vào hệ thống."
+            }, {
+                id: 93,
+                front: "Opt-in form",
+                back: "Biểu mẫu đăng ký",
+                hint: "Nhóm 10 (Email Opt-In): Ô nhập email kèm nút xác nhận đồng ý nhận tin."
+            }, {
+                id: 94,
+                front: "Header",
+                back: "Đầu trang",
+                hint: "Nhóm 10 (Email Opt-In): Phần trên cùng của trang web."
+            },
+
+            // 11. Push Notifications
+            {
+                id: 95,
+                front: "Push Notifications",
+                back: "Thông báo đẩy",
+                hint: "Tính năng #11: Tin nhắn thông báo bật lên trực tiếp trên trình duyệt hoặc điện thoại."
+            }, {
+                id: 96,
+                front: "Bypass spam filters",
+                back: "Bỏ qua bộ lọc thư rác",
+                hint: "Nhóm 11 (Push Notifications): Gửi tin trực tiếp tới thiết bị mà không sợ rơi vào mục Spam."
+            }, {
+                id: 97,
+                front: "Social media algorithms",
+                back: "Các thuật toán mạng xã hội",
+                hint: "Nhóm 11 (Push Notifications): Cơ chế bóp tương tác khiến bài đăng khó tiếp cận khách."
+            }, {
+                id: 98,
+                front: "Latest updates",
+                back: "Các cập nhật mới nhất",
+                hint: "Nhóm 11 (Push Notifications): Tin tức, sản phẩm mới vừa được cửa hàng ra mắt."
+            }, {
+                id: 99,
+                front: "Browser",
+                back: "Trình duyệt",
+                hint: "Nhóm 11 (Push Notifications): Phần mềm truy cập web như Chrome, Safari, Edge..."
+            }, {
+                id: 100,
+                front: "Promotion",
+                back: "Chương trình khuyến mãi",
+                hint: "Nhóm 11 (Push Notifications): Chiến dịch giảm giá hoặc tặng quà kích cầu mua sắm."
+            }, {
+                id: 101,
+                front: "Notify subscribers",
+                back: "Thông báo cho người đăng ký",
+                hint: "Nhóm 11 (Push Notifications): Gửi tin báo tự động đến những người đã bấm 'Cho phép'."
+            }, {
+                id: 102,
+                front: "Notification center",
+                back: "Trung tâm thông báo",
+                hint: "Nhóm 11 (Push Notifications): Khu vực lưu trữ tất cả thông báo trên thiết bị."
+            }, {
+                id: 103,
+                front: "Desktop notifications",
+                back: "Thông báo trên màn hình máy tính",
+                hint: "Nhóm 11 (Push Notifications): Tin báo hiển thị ở góc màn hình PC/Laptop."
+            },
+
+            // 12. Chatbots
+            {
+                id: 104,
+                front: "Chatbots",
+                back: "Trợ lý trò chuyện tự động",
+                hint: "Tính năng #12: Công cụ chat tự động phản hồi câu hỏi của khách hàng 24/7."
+            }, {
+                id: 105,
+                front: "Generate revenue",
+                back: "Tạo ra doanh thu",
+                hint: "Nhóm 12 (Chatbots): Hỗ trợ tư vấn chốt đơn và mang lại tiền bán hàng."
+            }, {
+                id: 106,
+                front: "Positive sentiment",
+                back: "Cảm nhận/đánh giá tích cực",
+                hint: "Nhóm 12 (Chatbots): Thái độ hài lòng của khách hàng khi được hỗ trợ nhanh chóng."
+            }, {
+                id: 107,
+                front: "Online shoppers",
+                back: "Người mua sắm trực tuyến",
+                hint: "Nhóm 12 (Chatbots): Khách hàng mua sắm thông qua internet."
+            }, {
+                id: 108,
+                front: "Automated assistant",
+                back: "Trợ lý tự động",
+                hint: "Nhóm 12 (Chatbots): Phần mềm phản hồi theo kịch bản hoặc AI mà không cần nhân viên."
+            }, {
+                id: 109,
+                front: "Specific prompts",
+                back: "Các gợi ý cụ thể",
+                hint: "Nhóm 12 (Chatbots): Các nút câu hỏi mẫu để khách bấm chọn nhanh trong khung chat."
+            }, {
+                id: 110,
+                front: "Customer service inquiry",
+                back: "Yêu cầu dịch vụ khách hàng",
+                hint: "Nhóm 12 (Chatbots): Câu hỏi hoặc yêu cầu hỗ trợ mà khách gửi tới."
+            },
+
+            // 13. Coupon Codes
+            {
+                id: 111,
+                front: "Coupon Codes",
+                back: "Mã giảm giá",
+                hint: "Tính năng #13: Chuỗi ký tự giúp khách được giảm tiền hoặc miễn phí vận chuyển."
+            }, {
+                id: 112,
+                front: "Discount box",
+                back: "Ô nhập mã giảm giá",
+                hint: "Nhóm 13 (Coupon Codes): Trường nhập liệu dành riêng cho voucher ở bước thanh toán."
+            }, {
+                id: 113,
+                front: "Checkout page",
+                back: "Trang thanh toán",
+                hint: "Nhóm 13 (Coupon Codes): Bước điền thông tin giao hàng và trả tiền để hoàn tất đơn."
+            }, {
+                id: 114,
+                front: "Coupon sites",
+                back: "Các trang web cung cấp mã giảm giá",
+                hint: "Nhóm 13 (Coupon Codes): Website bên thứ ba chuyên tổng hợp mã khuyến mãi."
+            }, {
+                id: 115,
+                front: "Checkout process",
+                back: "Quá trình thanh toán",
+                hint: "Nhóm 13 (Coupon Codes): Các bước từ lúc xem giỏ hàng đến khi đặt hàng xong."
+            }, {
+                id: 116,
+                front: "Great deals",
+                back: "Các ưu đãi lớn",
+                hint: "Nhóm 13 (Coupon Codes): Mức giảm giá hấp dẫn giúp khách tiết kiệm chi phí."
+            }, {
+                id: 117,
+                front: "Apply at checkout",
+                back: "Áp dụng khi thanh toán",
+                hint: "Nhóm 13 (Coupon Codes): Nhập và kích hoạt mã giảm giá ngay trước khi trả tiền."
+            },
+
+            // 14. Product Availability Filters
+            {
+                id: 118,
+                front: "Product Availability Filters",
+                back: "Bộ lọc tình trạng sản phẩm",
+                hint: "Tính năng #14: Lọc sản phẩm theo trạng thái còn hàng hoặc hình thức giao nhận."
+            }, {
+                id: 119,
+                front: "Pickup or delivery methods",
+                back: "Các phương thức đến lấy hàng hoặc giao hàng",
+                hint: "Nhóm 14 (Availability): Tùy chọn nhận tận nơi hay tự đến cửa hàng lấy."
+            }, {
+                id: 120,
+                front: "Preferred pickup",
+                back: "Hình thức lấy hàng ưa thích",
+                hint: "Nhóm 14 (Availability): Cách thức nhận hàng thuận tiện nhất mà khách chọn."
+            }, {
+                id: 121,
+                front: "Delivery option",
+                back: "Tùy chọn giao hàng",
+                hint: "Nhóm 14 (Availability): Các gói vận chuyển (giao tiêu chuẩn, giao hỏa tốc...)."
+            }, {
+                id: 122,
+                front: "Item availability filter",
+                back: "Bộ lọc tình trạng có sẵn của mặt hàng",
+                hint: "Nhóm 14 (Availability): Công cụ ẩn các sản phẩm đã hết hàng."
+            }, {
+                id: 123,
+                front: "Sort products",
+                back: "Sắp xếp sản phẩm",
+                hint: "Nhóm 14 (Availability): Xếp thứ tự hàng hóa theo giá, độ phổ biến hoặc tình trạng kho."
+            }, {
+                id: 124,
+                front: "Same-day delivery",
+                back: "Giao hàng trong ngày",
+                hint: "Nhóm 14 (Availability): Dịch vụ giao nhận siêu tốc ngay trong ngày đặt đơn."
+            }, {
+                id: 125,
+                front: "In-stock availability",
+                back: "Tình trạng sẵn có trong kho",
+                hint: "Nhóm 14 (Availability): Sản phẩm hiện đang có sẵn và có thể xuất kho ngay."
+            }, {
+                id: 126,
+                front: "Convert customers",
+                back: "Chuyển đổi khách hàng",
+                hint: "Nhóm 14 (Availability): Biến người xem thành người mua thực sự nhờ đáp ứng kịp thời."
+            }, {
+                id: 127,
+                front: "Fast availability",
+                back: "Khả năng cung cấp nhanh chóng",
+                hint: "Nhóm 14 (Availability): Có sẵn hàng để giao ngay lập tức."
+            },
+
+            // 15. Mobile App
+            {
+                id: 128,
+                front: "Mobile App",
+                back: "Ứng dụng di động",
+                hint: "Tính năng #15: App bán hàng riêng trên điện thoại giúp mua sắm tiện lợi hơn."
+            }, {
+                id: 129,
+                front: "Mobile-friendly store",
+                back: "Cửa hàng thân thiện với thiết bị di động",
+                hint: "Nhóm 15 (Mobile App): Giao diện web tối ưu hiển thị mượt mà trên màn hình nhỏ."
+            }, {
+                id: 130,
+                front: "Make a purchase",
+                back: "Thực hiện mua hàng",
+                hint: "Nhóm 15 (Mobile App): Tiến hành giao dịch đặt mua sản phẩm."
+            }, {
+                id: 131,
+                front: "App icon",
+                back: "Biểu tượng ứng dụng",
+                hint: "Nhóm 15 (Mobile App): Logo nhỏ hiển thị trên màn hình chính điện thoại."
+            }, {
+                id: 132,
+                front: "Brand logo",
+                back: "Logo thương hiệu",
+                hint: "Nhóm 15 (Mobile App): Biểu trưng nhận diện của cửa hàng hoặc doanh nghiệp."
+            }, {
+                id: 133,
+                front: "Smart devices",
+                back: "Thiết bị thông minh",
+                hint: "Nhóm 15 (Mobile App): Điện thoại thông minh (smartphone), máy tính bảng..."
+            }, {
+                id: 134,
+                front: "Promotional updates",
+                back: "Các bản cập nhật khuyến mãi",
+                hint: "Nhóm 15 (Mobile App): Thông tin về các đợt sale mới gửi qua app."
+            }, {
+                id: 135,
+                front: "Notifications turned on",
+                back: "Đã bật thông báo",
+                hint: "Nhóm 15 (Mobile App): Trạng thái người dùng cho phép app gửi tin nhắn thông báo."
+            }, {
+                id: 136,
+                front: "Shipped to their homes",
+                back: "Được giao đến tận nhà",
+                hint: "Nhóm 15 (Mobile App): Hình thức vận chuyển trực tiếp tới địa chỉ của khách."
+            }, {
+                id: 137,
+                front: "Reserved for in-store pickup",
+                back: "Được đặt trước để đến nhận tại cửa hàng",
+                hint: "Nhóm 15 (Mobile App): Đặt giữ hàng online và ghé cửa hàng lấy trực tiếp."
+            },
+
+            // 16. Gift Registries
+            {
+                id: 138,
+                front: "Gift Registries",
+                back: "Danh sách quà tặng",
+                hint: "Tính năng #16: Tính năng tạo danh sách món quà mong muốn để bạn bè mua tặng."
+            }, {
+                id: 139,
+                front: "Well-known brand retailers",
+                back: "Các nhà bán lẻ thương hiệu nổi tiếng",
+                hint: "Nhóm 16 (Gift Registries): Những chuỗi bán lẻ lớn, có độ uy tín cao."
+            }, {
+                id: 140,
+                front: "SERPs (Search Engine Results Pages)",
+                back: "Trang kết quả của công cụ tìm kiếm",
+                hint: "Nhóm 16 (Gift Registries): Danh sách trang web trả về khi tìm kiếm trên Google."
+            }, {
+                id: 141,
+                front: "Driving sales",
+                back: "Thúc đẩy doanh số",
+                hint: "Nhóm 16 (Gift Registries): Gia tăng lượng hàng bán ra và doanh thu."
+            }, {
+                id: 142,
+                front: "Wedding registries",
+                back: "Danh sách quà tặng đám cưới",
+                hint: "Nhóm 16 (Gift Registries): Danh mục quà cưới do cô dâu chú rể tạo sẵn."
+            }, {
+                id: 143,
+                front: "Respondents",
+                back: "Những người được khảo sát",
+                hint: "Nhóm 16 (Gift Registries): Đối tượng tham gia trả lời nghiên cứu thị trường."
+            }, {
+                id: 144,
+                front: "Set up a registry",
+                back: "Thiết lập danh sách quà tặng",
+                hint: "Nhóm 16 (Gift Registries): Tạo mới một danh sách quà cho dịp đặc biệt."
+            }, {
+                id: 145,
+                front: "Custom registry",
+                back: "Danh sách quà tặng tùy chỉnh",
+                hint: "Nhóm 16 (Gift Registries): Danh sách quà được cá nhân hóa theo sở thích riêng."
+            },
+
+            // 17. Multilingual Support
+            {
+                id: 146,
+                front: "Multilingual Support",
+                back: "Hỗ trợ đa ngôn ngữ",
+                hint: "Tính năng #17: Cho phép chuyển đổi ngôn ngữ hiển thị để bán hàng quốc tế."
+            }, {
+                id: 147,
+                front: "Caters to customers",
+                back: "Phục vụ khách hàng",
+                hint: "Nhóm 17 (Multilingual): Đáp ứng nhu cầu trải nghiệm của từng nhóm khách riêng biệt."
+            }, {
+                id: 148,
+                front: "Specific region",
+                back: "Khu vực cụ thể",
+                hint: "Nhóm 17 (Multilingual): Một quốc gia hoặc vùng địa lý nhất định."
+            }, {
+                id: 149,
+                front: "Google Translate",
+                back: "Google Dịch",
+                hint: "Nhóm 17 (Multilingual): Công cụ dịch thuật tự động phổ biến của Google."
+            }, {
+                id: 150,
+                front: "Multiple versions",
+                back: "Nhiều phiên bản",
+                hint: "Nhóm 17 (Multilingual): Các bản dịch khác nhau của cùng một trang web."
+            }, {
+                id: 151,
+                front: "Subdomain",
+                back: "Tên miền phụ",
+                hint: "Nhóm 17 (Multilingual): Tiền tố tên miền theo ngôn ngữ (ví dụ: vi.example.com)."
+            }, {
+                id: 152,
+                front: "Switch (v)",
+                back: "Chuyển đổi",
+                hint: "Nhóm 17 (Multilingual): Thao tác thay đổi qua lại giữa các ngôn ngữ."
+            },
+
+            // 18. Loyalty Program
+            {
+                id: 153,
+                front: "Loyalty Program",
+                back: "Chương trình khách hàng thân thiết",
+                hint: "Tính năng #18: Hệ thống tích điểm đổi quà nhằm khuyến khích khách quay lại mua."
+            }, {
+                id: 154,
+                front: "Increase customer retention",
+                back: "Tăng tỷ lệ giữ chân khách hàng",
+                hint: "Nhóm 18 (Loyalty): Khiến khách hàng cũ tiếp tục gắn bó và mua sắm nhiều lần."
+            }, {
+                id: 155,
+                front: "Private or early access",
+                back: "Quyền truy cập riêng tư hoặc sớm nhất",
+                hint: "Nhóm 18 (Loyalty): Đặc quyền mua hàng trước hoặc vào khu vực VIP cho thành viên."
+            }, {
+                id: 156,
+                front: "Accrue points per purchase",
+                back: "Tích lũy điểm trên mỗi lần mua",
+                hint: "Nhóm 18 (Loyalty): Cộng dồn điểm thưởng dựa trên giá trị từng đơn hàng."
+            }, {
+                id: 157,
+                front: "Various rewards",
+                back: "Nhiều phần thưởng khác nhau",
+                hint: "Nhóm 18 (Loyalty): Đa dạng quyền lợi đổi thưởng như voucher, quà tặng, freeship."
+            }, {
+                id: 158,
+                front: "Dollar amount off",
+                back: "Số tiền được giảm giá",
+                hint: "Nhóm 18 (Loyalty): Khoản tiền trừ trực tiếp vào hóa đơn khi đổi điểm."
+            }, {
+                id: 159,
+                front: "Free product",
+                back: "Sản phẩm miễn phí",
+                hint: "Nhóm 18 (Loyalty): Quà tặng hiện vật 0 đồng dành cho thành viên tích đủ điểm."
+            }, {
+                id: 160,
+                front: "Redeemable (adj)",
+                back: "Có thể quy đổi",
+                hint: "Nhóm 18 (Loyalty): Điểm thưởng có giá trị sử dụng để đổi lấy ưu đãi."
+            },
+
+            // 19. Carousels
+            {
+                id: 161,
+                front: "Carousels",
+                back: "Băng chuyền hình ảnh",
+                hint: "Tính năng #19: Khung trình chiếu trượt ngang nhiều banner hoặc sản phẩm nổi bật."
+            }, {
+                id: 162,
+                front: "Marketers",
+                back: "Những người làm tiếp thị",
+                hint: "Nhóm 19 (Carousels): Đội ngũ phụ trách quảng bá thương hiệu và chiến dịch bán hàng."
+            }, {
+                id: 163,
+                front: "Image and video carousels",
+                back: "Băng chuyền hình ảnh và video",
+                hint: "Nhóm 19 (Carousels): Thanh trượt kết hợp cả ảnh tĩnh và video quảng cáo."
+            }, {
+                id: 164,
+                front: "Homepage",
+                back: "Trang chủ",
+                hint: "Nhóm 19 (Carousels): Trang mặt tiền chính của website thương mại điện tử."
+            }, {
+                id: 165,
+                front: "Ecommerce brands",
+                back: "Các thương hiệu thương mại điện tử",
+                hint: "Nhóm 19 (Carousels): Các nhãn hàng kinh doanh trực tuyến."
+            }, {
+                id: 166,
+                front: "Major retailers",
+                back: "Các nhà bán lẻ lớn",
+                hint: "Nhóm 19 (Carousels): Những tập đoàn hoặc hệ thống bán lẻ quy mô lớn."
+            }, {
+                id: 167,
+                front: "Latest promotions and sales",
+                back: "Các chương trình khuyến mãi và giảm giá mới nhất",
+                hint: "Nhóm 19 (Carousels): Các đợt ưu đãi đang diễn ra cần trưng bày ngay đầu trang."
+            }, {
+                id: 168,
+                front: "Auto-ship orders",
+                back: "Đơn hàng giao định kỳ tự động",
+                hint: "Nhóm 19 (Carousels): Dịch vụ đặt hàng lặp lại tự động theo chu kỳ (subscription)."
+            },
+
+            // 20. Local Store Information
+            {
+                id: 169,
+                front: "Local Store Information",
+                back: "Thông tin cửa hàng địa phương",
+                hint: "Tính năng #20: Hiển thị địa chỉ, giờ mở cửa và tồn kho của các chi nhánh vật lý."
+            }, {
+                id: 170,
+                front: "Physical store locations",
+                back: "Các địa điểm cửa hàng thực tế",
+                hint: "Nhóm 20 (Local Store): Địa chỉ các showroom hoặc chi nhánh ngoài đời thực."
+            }, {
+                id: 171,
+                front: "Boost offline sales",
+                back: "Thúc đẩy doanh số bán hàng ngoại tuyến",
+                hint: "Nhóm 20 (Local Store): Kéo khách từ online đến mua trực tiếp tại cửa hàng."
+            }, {
+                id: 172,
+                front: "Nearest store",
+                back: "Cửa hàng gần nhất",
+                hint: "Nhóm 20 (Local Store): Chi nhánh nằm gần vị trí hiện tại của người mua nhất."
+            }, {
+                id: 173,
+                front: "Reserve for in-store pick up",
+                back: "Đặt trước để nhận tại cửa hàng",
+                hint: "Nhóm 20 (Local Store): Giữ hàng trên web và đến chi nhánh lấy trực tiếp."
+            }, {
+                id: 174,
+                front: "Browse (v)",
+                back: "Lướt xem, duyệt qua",
+                hint: "Nhóm 20 (Local Store): Xem qua danh mục sản phẩm có sẵn tại từng chi nhánh."
+            }, {
+                id: 175,
+                front: "Local store inventory",
+                back: "Hàng tồn kho tại cửa hàng địa phương",
+                hint: "Nhóm 20 (Local Store): Số lượng sản phẩm thực tế đang còn ở chi nhánh đó."
+            }, {
+                id: 176,
+                front: "Zip code",
+                back: "Mã bưu điện",
+                hint: "Nhóm 20 (Local Store): Mã khu vực dùng để tìm cửa hàng gần vị trí người dùng."
+            }, {
+                id: 177,
+                front: "Store hours",
+                back: "Giờ mở cửa hàng",
+                hint: "Nhóm 20 (Local Store): Khung thời gian hoạt động trong ngày của chi nhánh."
+            },
+
+            // 21. Personal Data Policy
+            {
+                id: 178,
+                front: "Personal Data Policy",
+                back: "Chính sách dữ liệu cá nhân",
+                hint: "Tính năng #21: Quy định minh bạch về việc thu thập và bảo vệ dữ liệu người dùng."
+            }, {
+                id: 179,
+                front: "Notifies visitors",
+                back: "Thông báo cho người truy cập",
+                hint: "Nhóm 21 (Data Policy): Hiển thị thông báo xin phép khi khách mới vào trang."
+            }, {
+                id: 180,
+                front: "Data that is collected",
+                back: "Dữ liệu được thu thập",
+                hint: "Nhóm 21 (Data Policy): Các thông tin hành vi hoặc cá nhân mà website ghi nhận."
+            }, {
+                id: 181,
+                front: "Cookies",
+                back: "Tệp lưu trữ thông tin duyệt web",
+                hint: "Nhóm 21 (Data Policy): Các tệp nhỏ lưu trên trình duyệt để ghi nhớ phiên đăng nhập và giỏ hàng."
+            }, {
+                id: 182,
+                front: "Analytics tools",
+                back: "Các công cụ phân tích",
+                hint: "Nhóm 21 (Data Policy): Phần mềm thống kê dữ liệu người dùng để tối ưu website."
+            }, {
+                id: 183,
+                front: "Enhance user experience",
+                back: "Nâng cao trải nghiệm người dùng",
+                hint: "Nhóm 21 (Data Policy): Cải thiện giao diện và cá nhân hóa gợi ý cho khách."
+            }, {
+                id: 184,
+                front: "Analyze website traffic",
+                back: "Phân tích lưu lượng truy cập trang web",
+                hint: "Nhóm 21 (Data Policy): Đo lường lượng người vào web, thời gian ở lại và trang được xem."
+            }, {
+                id: 185,
+                front: "Cookie preferences",
+                back: "Tùy chọn cài đặt cookie",
+                hint: "Nhóm 21 (Data Policy): Bảng cho phép người dùng chọn loại cookie nào được phép chạy."
+            }
+        ];
+
+        let cards = [...vocabularyData];
+        let currentIndex = 0;
+        let isFlipped = false;
+        let masteredIds = new Set();
+
+        // DOM Elements
+        const cardContainer = document.getElementById('cardContainer');
+        const cardInner = document.getElementById('cardInner');
+        const cardFront = document.getElementById('cardFront');
+        const cardBack = document.getElementById('cardBack');
+        const cardHint = document.getElementById('cardHint');
+        const cardProgressText = document.getElementById('cardProgressText');
+        const progressBar = document.getElementById('progressBar');
+        const masteredCountEl = document.getElementById('masteredCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const speakBtn = document.getElementById('speakBtn');
+        const markMasteredBtn = document.getElementById('markMasteredBtn');
+        const markReviewBtn = document.getElementById('markReviewBtn');
+
+        // Initialize
+        function updateCard() {
+            if (cards.length === 0) return;
+
+            const currentCard = cards[currentIndex];
+
+            // Reset flip state before content change if flipped
+            if (isFlipped) {
+                cardInner.classList.remove('rotate-y-180');
+                isFlipped = false;
+                setTimeout(() => setCardData(currentCard), 200);
+            } else {
+                setCardData(currentCard);
+            }
+
+            // Update UI Counters
+            cardProgressText.textContent = `Thẻ ${currentIndex + 1} / ${cards.length}`;
+            progressBar.style.width = `${((currentIndex + 1) / cards.length) * 100}%`;
+            masteredCountEl.textContent = masteredIds.size;
+            totalCountEl.textContent = cards.length;
+
+            // Update Navigation Buttons State
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === cards.length - 1;
+        }
+
+        function setCardData(card) {
+            cardFront.textContent = card.front;
+            cardBack.textContent = card.back;
+            cardHint.textContent = card.hint;
+        }
+
+        function toggleFlip() {
+            isFlipped = !isFlipped;
+            cardInner.classList.toggle('rotate-y-180', isFlipped);
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                // Loại bỏ ký hiệu từ loại như (v), (n), (adj) để đọc tự nhiên hơn
+                const cleanText = text.replace(/\s*\([^)]*\)/g, '');
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Event Listeners
+        cardContainer.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            toggleFlip();
+        });
+
+        speakBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakText(cards[currentIndex].front);
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        });
+
+        shuffleBtn.addEventListener('click', () => {
+            cards.sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            updateCard();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            cards = [...vocabularyData];
+            currentIndex = 0;
+            masteredIds.clear();
+            updateCard();
+        });
+
+        markMasteredBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            masteredIds.add(cards[currentIndex].id);
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+            }
+            updateCard();
+        });
+
+        markReviewBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            masteredIds.delete(cards[currentIndex].id);
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+            }
+            updateCard();
+        });
+
+        // Keyboard Navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                toggleFlip();
+            } else if (e.code === 'ArrowRight' && currentIndex < cards.length - 1) {
+                currentIndex++;
+                updateCard();
+            } else if (e.code === 'ArrowLeft' && currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+
+        // Start
+        updateCard();
+    </script>
+</body>
+
+</html>

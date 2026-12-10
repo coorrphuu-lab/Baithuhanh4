@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Luyện Từ Vựng Payment & Banking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20%,
+            60% {
+                transform: translateX(-8px);
+            }
+            40%,
+            80% {
+                transform: translateX(8px);
+            }
+        }
+        
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-4 py-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-indigo-600 rounded-lg shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-graduation-cap text-white text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">
+                        Luyện Gõ Từ Vựng Payment & Banking
+                    </h1>
+                    <p class="text-xs text-slate-400">Xem tiếng Việt - Nhập chính xác từ Tiếng Anh</p>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-3">
+                <button id="shuffleBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-shuffle text-indigo-400"></i> Xáo trộn
+                </button>
+                <button id="resetBtn" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-lg transition border border-slate-700 flex items-center gap-2">
+                    <i class="fa-solid fa-rotate-right text-cyan-400"></i> Làm lại
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 flex flex-col items-center justify-center gap-6">
+
+        <!-- Progress Bar & Stats -->
+        <div class="w-full max-w-lg space-y-2">
+            <div class="flex justify-between items-center text-sm">
+                <span class="text-slate-400">Đã vượt qua: <span id="masteredCount" class="text-emerald-400 font-semibold">0</span>/<span id="totalCount">13</span></span>
+                <span id="cardProgressText" class="text-indigo-400 font-semibold">Thẻ 1 / 13</span>
+            </div>
+            <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden border border-slate-700">
+                <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-cyan-400 h-full w-0 transition-all duration-300"></div>
+            </div>
+        </div>
+
+        <!-- Flashcard Area -->
+        <div class="w-full max-w-lg aspect-[3/2] min-h-[340px] perspective-1000" id="cardContainer">
+            <div id="cardInner" class="w-full h-full relative transform-style-3d rounded-2xl shadow-2xl border border-slate-700/60 bg-slate-800 cursor-pointer">
+
+                <!-- Front Side (Vietnamese Definition) -->
+                <div class="absolute inset-0 w-full h-full backface-hidden rounded-2xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-800 via-slate-800 to-indigo-950/40 border border-slate-700">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400 bg-emerald-950/80 px-3 py-1 rounded-full border border-emerald-800/50">
+                            Nghĩa Tiếng Việt
+                        </span>
+                        <button id="speakFrontBtn" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-700/60 hover:bg-indigo-600 text-slate-300 hover:text-white transition text-xs border border-slate-600/50" title="Nghe phát âm Tiếng Anh">
+                            <i class="fa-solid fa-volume-high text-indigo-400 hover:text-white"></i>
+                            <span>Nghe âm Tiếng Anh</span>
+                        </button>
+                    </div>
+
+                    <div class="my-auto text-center px-2 space-y-3">
+                        <h2 id="cardFront" class="text-2xl sm:text-3xl font-extrabold text-emerald-300 tracking-tight">
+                            Chuyển khoản / Chuyển giao
+                        </h2>
+
+                        <!-- Gợi ý Song ngữ -->
+                        <div id="cardHintContainer" class="hidden transition-all duration-300">
+                            <div class="bg-slate-900/90 p-3.5 rounded-xl border border-amber-500/30 max-w-md mx-auto text-left shadow-inner space-y-2">
+                                <p id="hintEn" class="text-xs sm:text-sm text-amber-200 font-medium leading-relaxed flex items-start gap-2">
+                                    <span class="bg-amber-500/20 text-amber-300 text-[10px] font-bold px-1.5 py-0.5 rounded border border-amber-500/30 uppercase shrink-0 mt-0.5">EN</span>
+                                    <span id="hintEnText"></span>
+                                </p>
+                                <hr class="border-slate-800">
+                                <p id="hintVi" class="text-xs sm:text-sm text-slate-300 leading-relaxed flex items-start gap-2">
+                                    <span class="bg-indigo-500/20 text-indigo-300 text-[10px] font-bold px-1.5 py-0.5 rounded border border-indigo-500/30 uppercase shrink-0 mt-0.5">VN</span>
+                                    <span id="hintViText"></span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-xs text-slate-400 border-t border-slate-700/50 pt-3">
+                        <span><i class="fa-regular fa-keyboard text-indigo-400 mr-1"></i> Nhập đáp án bên dưới</span>
+                        <button id="toggleHintBtn" class="text-xs text-amber-400 hover:text-amber-300 font-medium transition flex items-center gap-1.5 px-2 py-1 rounded hover:bg-amber-400/10">
+                            <i class="fa-regular fa-lightbulb"></i> <span id="hintBtnText">Hiện gợi ý song ngữ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Back Side (Success View) -->
+                <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-2xl p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-emerald-950/40 via-slate-800 to-slate-900 border border-emerald-500/40">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400 bg-emerald-900/50 px-3 py-1 rounded-full border border-emerald-700/50">
+                            Chính xác!
+                        </span>
+                        <button id="speakBackBtn" class="w-10 h-10 rounded-full bg-slate-700/50 hover:bg-emerald-600/80 text-slate-300 hover:text-white transition flex items-center justify-center" title="Phát âm">
+                            <i class="fa-solid fa-volume-high text-base"></i>
+                        </button>
+                    </div>
+
+                    <div class="my-auto text-center px-2 space-y-2">
+                        <i class="fa-solid fa-circle-check text-4xl text-emerald-400 animate-bounce"></i>
+                        <h3 id="cardBack" class="text-2xl sm:text-3xl font-extrabold text-white tracking-wide">
+                            transfers
+                        </h3>
+                        <p class="text-xs text-slate-400 pt-2"><i class="fa-solid fa-arrows-rotate mr-1"></i> Chạm vào thẻ để lật xem lại mặt tiếng Việt</p>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button id="flipBackBtn" class="flex-1 py-2.5 bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold rounded-xl transition border border-slate-600 text-sm">
+                            <i class="fa-solid fa-rotate-left mr-1"></i> Xem Tiếng Việt
+                        </button>
+                        <button id="continueBtn" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition shadow-lg shadow-emerald-600/30 text-sm">
+                            Thẻ tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Input Form Section -->
+        <form id="answerForm" class="w-full max-w-lg space-y-3">
+            <div class="relative">
+                <input type="text" id="userInput" autocomplete="off" placeholder="Nhập từ Tiếng Anh tương ứng..." class="w-full px-4 py-3.5 bg-slate-800 border-2 border-slate-700 focus:border-indigo-500 focus:ring-0 rounded-xl text-white placeholder-slate-500 outline-none transition text-center font-medium text-lg">
+                <button type="submit" class="absolute right-2 top-2 bottom-2 px-4 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg transition text-sm flex items-center gap-1">
+                    Kiểm tra <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+
+            <!-- Alert / Error Message Box -->
+            <div id="feedbackBox" class="hidden p-3 rounded-xl text-xs sm:text-sm text-center border transition-all"></div>
+        </form>
+
+        <!-- Navigation Controls -->
+        <div class="flex items-center gap-4 w-full max-w-lg justify-between">
+            <button id="prevBtn" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl transition border border-slate-700 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Thẻ trước
+            </button>
+            <button id="nextBtn" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-xl transition border border-slate-700 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed text-sm">
+                Thẻ tiếp theo <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <script>
+        const vocabularyData = [{
+            id: 1,
+            front: "Chuyển khoản / Chuyển giao",
+            back: "transfers",
+            hintEn: "/ˈtræns.fɜːz/ (v) - Moves money or data from one account or place to another.",
+            hintVi: "Di chuyển tiền hoặc dữ liệu từ tài khoản hay nơi này sang nơi khác."
+        }, {
+            id: 2,
+            front: "Chuyển tiếp (yêu cầu / dữ liệu)",
+            back: "forwards",
+            hintEn: "/ˈfɔː.wədz/ (v) - Sends a request, message, or payment information on to the next stage.",
+            hintVi: "Gửi tiếp một yêu cầu, tin nhắn hoặc thông tin thanh toán sang bước tiếp theo."
+        }, {
+            id: 3,
+            front: "Gửi đi / Nộp (biểu mẫu, yêu cầu)",
+            back: "submits",
+            hintEn: "/səbˈmɪts/ (v) - Sends a form, order, or payment request to a system for processing.",
+            hintVi: "Gửi biểu mẫu, đơn hàng hoặc yêu cầu thanh toán tới hệ thống để xử lý."
+        }, {
+            id: 4,
+            front: "Xác minh / Kiểm tra tính hợp lệ",
+            back: "verifies",
+            hintEn: "/ˈver.ɪ.faɪz/ (v) - Checks that information, identity, or a transaction is true and valid.",
+            hintVi: "Kiểm tra xem thông tin, danh tính hoặc giao dịch có đúng và hợp lệ hay không."
+        }, {
+            id: 5,
+            front: "Gửi (thông báo, dữ liệu)",
+            back: "sends",
+            hintEn: "/sendz/ (v) - Transmits a message, signal, or notification to a recipient.",
+            hintVi: "Truyền tải một tin nhắn, tín hiệu hoặc thông báo đến người nhận."
+        }, {
+            id: 6,
+            front: "Các tài khoản",
+            back: "accounts",
+            hintEn: "/əˈkaʊnts/ (n) - Bank or user records where money and personal details are held.",
+            hintVi: "Hồ sơ ngân hàng hoặc người dùng nơi lưu giữ tiền và thông tin cá nhân."
+        }, {
+            id: 7,
+            front: "Ngân hàng",
+            back: "bank",
+            hintEn: "/bæŋk/ (n) - A financial institution that manages money, accounts, and payments.",
+            hintVi: "Một tổ chức tài chính quản lý tiền bạc, tài khoản và các khoản thanh toán."
+        }, {
+            id: 8,
+            front: "Hoàn tất / Hoàn thành",
+            back: "completes",
+            hintEn: "/kəmˈpliːts/ (v) - Finishes a transaction or process successfully.",
+            hintVi: "Kết thúc một giao dịch hoặc quy trình một cách thành công."
+        }, {
+            id: 9,
+            front: "Sự xác nhận / Thư xác nhận",
+            back: "confirmation",
+            hintEn: "/ˌkɒn.fəˈmeɪ.ʃən/ (n) - A message or proof showing that a payment or order has succeeded.",
+            hintVi: "Thông báo hoặc bằng chứng cho thấy thanh toán hoặc đơn hàng đã thành công."
+        }, {
+            id: 10,
+            front: "Khách hàng",
+            back: "customer",
+            hintEn: "/ˈkʌs.tə.mər/ (n) - A person who buys goods or uses services from a business.",
+            hintVi: "Người mua hàng hóa hoặc sử dụng dịch vụ từ một doanh nghiệp."
+        }, {
+            id: 11,
+            front: "Cổng (thanh toán / kết nối)",
+            back: "gateway",
+            hintEn: "/ˈɡeɪt.weɪ/ (n) - A system or service (like a payment gateway) that authorizes online transactions.",
+            hintVi: "Hệ thống hoặc dịch vụ (như cổng thanh toán) giúp cấp phép cho các giao dịch trực tuyến."
+        }, {
+            id: 12,
+            front: "Sự thanh toán / Khoản thanh toán",
+            back: "payment",
+            hintEn: "/ˈpeɪ.mənt/ (n) - The act of paying money for goods, services, or bills.",
+            hintVi: "Hành động trả tiền cho hàng hóa, dịch vụ hoặc hóa đơn."
+        }, {
+            id: 13,
+            front: "Sự từ chối (giao dịch)",
+            back: "rejection",
+            hintEn: "/rɪˈdʒek.ʃən/ (n) - The refusal to accept or approve a payment or request.",
+            hintVi: "Việc không chấp nhận hoặc từ chối phê duyệt một khoản thanh toán hay yêu cầu."
+        }];
+
+        let cards = [...vocabularyData];
+        let currentIndex = 0;
+        let isFlipped = false;
+        let masteredIds = new Set();
+        let isHintVisible = false;
+
+        // DOM Elements
+        const cardInner = document.getElementById('cardInner');
+        const cardFront = document.getElementById('cardFront');
+        const cardBack = document.getElementById('cardBack');
+        const hintEnText = document.getElementById('hintEnText');
+        const hintViText = document.getElementById('hintViText');
+        const cardHintContainer = document.getElementById('cardHintContainer');
+        const toggleHintBtn = document.getElementById('toggleHintBtn');
+        const hintBtnText = document.getElementById('hintBtnText');
+        const cardProgressText = document.getElementById('cardProgressText');
+        const progressBar = document.getElementById('progressBar');
+        const masteredCountEl = document.getElementById('masteredCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const shuffleBtn = document.getElementById('shuffleBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const speakFrontBtn = document.getElementById('speakFrontBtn');
+        const speakBackBtn = document.getElementById('speakBackBtn');
+        const answerForm = document.getElementById('answerForm');
+        const userInput = document.getElementById('userInput');
+        const feedbackBox = document.getElementById('feedbackBox');
+        const continueBtn = document.getElementById('continueBtn');
+        const flipBackBtn = document.getElementById('flipBackBtn');
+
+        function updateCard() {
+            if (cards.length === 0) return;
+
+            const currentCard = cards[currentIndex];
+
+            if (isFlipped) {
+                toggleFlip(false);
+            }
+
+            setCardData(currentCard);
+            hideHint();
+            hideFeedback();
+            userInput.value = '';
+            userInput.focus();
+
+            cardProgressText.textContent = `Thẻ ${currentIndex + 1} / ${cards.length}`;
+            progressBar.style.width = `${((currentIndex + 1) / cards.length) * 100}%`;
+            masteredCountEl.textContent = masteredIds.size;
+            totalCountEl.textContent = cards.length;
+
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === cards.length - 1;
+        }
+
+        function setCardData(card) {
+            cardFront.textContent = card.front;
+            cardBack.textContent = card.back;
+            hintEnText.textContent = card.hintEn;
+            hintViText.textContent = card.hintVi;
+        }
+
+        function toggleFlip(state) {
+            isFlipped = typeof state === 'boolean' ? state : !isFlipped;
+            if (isFlipped) {
+                cardInner.classList.add('rotate-y-180');
+            } else {
+                cardInner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function showHint() {
+            isHintVisible = true;
+            cardHintContainer.classList.remove('hidden');
+            hintBtnText.textContent = "Ẩn gợi ý song ngữ";
+        }
+
+        function hideHint() {
+            isHintVisible = false;
+            cardHintContainer.classList.add('hidden');
+            hintBtnText.textContent = "Hiện gợi ý song ngữ";
+        }
+
+        function cleanText(str) {
+            return str.toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        function checkAnswer(e) {
+            e.preventDefault();
+            const currentCard = cards[currentIndex];
+            const userVal = userInput.value.trim();
+
+            if (!userVal) {
+                showFeedback("Vui lòng nhập từ tiếng Anh trước khi kiểm tra!", "warning");
+                return;
+            }
+
+            if (cleanText(userVal) === cleanText(currentCard.back)) {
+                masteredIds.add(currentCard.id);
+                masteredCountEl.textContent = masteredIds.size;
+                speakText(currentCard.back);
+
+                toggleFlip(true);
+                hideFeedback();
+            } else {
+                cardInner.classList.add('animate-shake');
+                setTimeout(() => cardInner.classList.remove('animate-shake'), 400);
+
+                showFeedback(
+                    `Chưa chính xác! Bạn đã nhập: <strong class="underline decoration-red-400 font-bold text-red-200">"${userVal}"</strong> và từ đúng là <strong class="text-emerald-300 font-bold underline">"${currentCard.back}"</strong>.`,
+                    "error"
+                );
+                showHint();
+                userInput.focus();
+                userInput.select();
+            }
+        }
+
+        function showFeedback(msg, type) {
+            feedbackBox.classList.remove('hidden', 'bg-red-500/10', 'border-red-500/30', 'text-red-300', 'bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
+
+            if (type === 'error') {
+                feedbackBox.classList.add('bg-red-500/10', 'border-red-500/30', 'text-red-300');
+            } else {
+                feedbackBox.classList.add('bg-amber-500/10', 'border-amber-500/30', 'text-amber-300');
+            }
+
+            feedbackBox.innerHTML = msg;
+        }
+
+        function hideFeedback() {
+            feedbackBox.classList.add('hidden');
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Event Listeners
+
+        cardInner.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            if (masteredIds.has(cards[currentIndex].id) || isFlipped) {
+                toggleFlip();
+            }
+        });
+
+        answerForm.addEventListener('submit', checkAnswer);
+
+        toggleHintBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isHintVisible) {
+                hideHint();
+            } else {
+                showHint();
+            }
+            userInput.focus();
+        });
+
+        speakFrontBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakText(cards[currentIndex].back);
+            userInput.focus();
+        });
+
+        speakBackBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speakText(cards[currentIndex].back);
+        });
+
+        flipBackBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFlip(false);
+        });
+
+        continueBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+            }
+            updateCard();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCard();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+                updateCard();
+            }
+        });
+
+        shuffleBtn.addEventListener('click', () => {
+            cards.sort(() => Math.random() - 0.5);
+            currentIndex = 0;
+            updateCard();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            cards = [...vocabularyData];
+            currentIndex = 0;
+            masteredIds.clear();
+            updateCard();
+        });
+
+        // Initialize
+        updateCard();
+    </script>
+</body>
+
+</html>
