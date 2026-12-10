@@ -7,7 +7,6 @@ foreach ($xe as $loai) {
 for ($i=0;$i<$n;$i++){
     echo $xe[$i] . "<br>";
 }
-<?php
 $sinhVien = [
     "ten"  => "An",
     "tuoi" => 20,
